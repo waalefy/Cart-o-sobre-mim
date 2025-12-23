@@ -1,0 +1,292 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+:root {
+    /* 🎨 Cores */
+    --color-bg: #f7f7f7;
+    --color-surface: rgba(255, 255, 255, 0.75);
+    --color-text-primary: #111111;
+    --color-text-secondary: #333333;
+    --color-button-bg: #111111;
+    --color-button-text: #ffffff;
+    --color-shadow: rgba(0, 0, 0, 0.08);
+  
+    /* 🖋 Tipografia */
+    --font-family-base: "Inter", sans-serif;
+  
+    --font-size-title: 2.8rem;
+    --font-size-title-mobile: 2.2rem;
+    --font-size-text: 1.05rem;
+  
+    --font-weight-light: 300;
+    --font-weight-regular: 400;
+    --font-weight-medium: 500;
+    --font-weight-bold: 800;
+  
+    --line-height-text: 1.7;
+  
+    /* 📐 Espaçamentos */
+    --space-xs: 0.5rem;
+    --space-sm: 1rem;
+    --space-md: 1.5rem;
+    --space-lg: 3rem;
+    --space-xl: 4rem;
+  
+    /* 🟢 Bordas */
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 24px;
+    --radius-pill: 999px;
+  
+    /* ✨ Efeitos */
+    --blur-glass: 18px;
+    --shadow-card: 0 20px 40px var(--color-shadow);
+  
+    /* ⏱ Transições */
+    --transition-default: 0.3s ease;
+
+    
+        /* 🌙 Dark mode tokens */
+     --color-bg-dark: #0f1115;
+     --color-surface-dark: rgba(20, 22, 28, 0.75);
+     --color-text-primary-dark: #f1f1f1;
+     --color-text-secondary-dark: #b5b5b5;
+     --color-button-bg-dark: #ffffff;
+     --color-button-text-dark: #111111;
+     --color-shadow-dark: rgba(0, 0, 0, 0.6);
+
+      /* 🍎 Apple-like gray theme */
+  --color-bg-premium: #e5e5e7;
+  --color-surface-premium: rgba(255, 255, 255, 0.6);
+  --color-text-primary-premium: #1c1c1e;
+  --color-text-secondary-premium: #4a4a4f;
+  --color-button-bg-premium: #1c1c1e;
+  --color-button-text-premium: #ffffff;
+  --color-shadow-premium: rgba(0, 0, 0, 0.12);
+      
+      
+  }
+
+  /* Reset */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  /* Base */
+  body {
+    font-family: var(--font-family-base);
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+  }
+  
+  /* Wrapper */
+  .about-wrapper {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--space-xl) var(--space-md);
+  }
+  
+  /* Card */
+  .about-card {
+    max-width: 1200px;
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: var(--space-lg);
+    align-items: center;
+  }
+  
+  /* ===== BLOCO DE TEXTO (BOLHA) ===== */
+  .about-content {
+    background: var(--color-surface);
+    backdrop-filter: blur(var(--blur-glass));
+    -webkit-backdrop-filter: blur(var(--blur-glass));
+    border-radius: var(--radius-lg);
+    padding: var(--space-lg);
+    box-shadow: var(--shadow-card);
+  }
+  
+  /* Título */
+  .about-title {
+    font-size: var(--font-size-title);
+    font-weight: var(--font-weight-bold);
+    margin-bottom: var(--space-md);
+    line-height: 1.1;
+  }
+  
+  /* Texto */
+  .about-text {
+    font-size: var(--font-size-text);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-text);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-sm);
+  }
+  
+  /* Botão */
+  .about-button {
+    display: inline-block;
+    margin-top: var(--space-md);
+    padding: 0.7rem 1.6rem;
+    border-radius: var(--radius-pill);
+    background-color: var(--color-button-bg);
+    color: var(--color-button-text);
+    text-decoration: none;
+    font-weight: var(--font-weight-medium);
+    transition: transform var(--transition-default),
+                box-shadow var(--transition-default);
+  }
+  
+  .about-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+  }
+  
+  /* ===== IMAGEM ===== */
+  .about-image {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .about-image img {
+    width: 100%;
+    max-width: 380px;
+    border-radius: var(--radius-md);
+    object-fit: cover;
+    filter: contrast(1.05) brightness(0.95);
+  }
+
+  /* 🌗 Toggle */
+.theme-toggle {
+    position: fixed;
+    top: 1.5rem;
+    right: 1.5rem;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: none;
+    background: var(--color-surface);
+    backdrop-filter: blur(10px);
+    cursor: pointer;
+    font-size: 1.1rem;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    transition: transform 0.3s ease, background 0.3s ease;
+    z-index: 10;
+  }
+  
+  .theme-toggle:hover {
+    transform: scale(1.08);
+  }
+
+  body.theme-premium {
+    background-color: var(--color-bg-premium);
+    color: var(--color-text-primary-premium);
+  }
+  
+  body.theme-premium .about-content {
+    background: var(--color-surface-premium);
+    box-shadow: 0 25px 60px var(--color-shadow-premium);
+  }
+  
+  body.theme-premium .about-text {
+    color: var(--color-text-secondary-premium);
+  }
+  
+  body.theme-premium .about-button {
+    background-color: var(--color-button-bg-premium);
+    color: var(--color-button-text-premium);
+  }
+  
+  body.theme-premium .bubble {
+    background: radial-gradient(
+      circle at 30% 30%,
+      rgba(255,255,255,0.4),
+      rgba(255,255,255,0.12),
+      transparent 70%
+    );
+  }
+
+  
+  body.theme-dark {
+    background-color: var(--color-bg-dark);
+    color: var(--color-text-primary-dark);
+  }
+  
+  body.theme-dark .about-content {
+    background: var(--color-surface-dark);
+    box-shadow: 0 20px 40px var(--color-shadow-dark);
+  }
+  
+  body.theme-dark .about-text {
+    color: var(--color-text-secondary-dark);
+  }
+  
+  body.theme-dark .about-button {
+    background-color: var(--color-button-bg-dark);
+    color: var(--color-button-text-dark);
+  }
+  
+  body.theme-dark .bubble {
+    opacity: 0.35;
+  }
+  
+  
+  
+  /* ===== RESPONSIVO ===== */
+  @media (max-width: 900px) {
+    .about-card {
+      grid-template-columns: 1fr;
+      gap: var(--space-md);
+    }
+  
+    .about-title {
+      font-size: var(--font-size-title-mobile);
+    }
+  }
+
+  @media (prefers-color-scheme: dark) {
+
+    body {
+      background-color: var(--color-bg-dark);
+      color: var(--color-text-primary-dark);
+    }
+  
+    .about-content {
+      background: var(--color-surface-dark);
+      box-shadow: 0 20px 40px var(--color-shadow-dark);
+    }
+  
+    .about-title {
+      color: var(--color-text-primary-dark);
+    }
+  
+    .about-text {
+      color: var(--color-text-secondary-dark);
+    }
+  
+    .about-button {
+      background-color: var(--color-button-bg-dark);
+      color: var(--color-button-text-dark);
+    }
+  
+    .about-button:hover {
+      box-shadow: 0 10px 25px rgba(255,255,255,0.15);
+    }
+  
+    .about-image img {
+      filter: brightness(0.9) contrast(1.1);
+    }
+  }
+
+  * {
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease,
+      box-shadow 0.4s ease,
+      filter 0.4s ease;
+  }
+  
+  
+  

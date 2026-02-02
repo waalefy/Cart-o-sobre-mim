@@ -4,51 +4,79 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
-  <title>Document</title>
+  <title>RPG: Jornada das Brumas</title>
 </head>
 <body>
   <button class="theme-toggle" aria-label="Alternar tema">
     🌓
   </button>
-  
-  
-  <section class="about-wrapper">
-    <section class="about-card">
 
-      <div class="about-content">
-        <h1 class="about-title">Não foi sorte. Foi decisão.</h1>
-
-        <p class="about-text">
-          Enquanto a maioria repete padrões, eu escolhi aprender como tudo funciona por trás.
-          Código. Psicologia. Comunicação. Estratégia.
-        </p>
-
-        <p class="about-text">
-          Não busco atalhos fáceis — busco domínio.
-          Domínio sobre habilidades que constroem valor real e processos que transformam esforço em resultado.
-        </p>
-
-        <p class="about-text">
-          Estudo programação para criar soluções.
-          Aprendo marketing para entender pessoas.
-          Desenvolvo minha mentalidade porque sei que resultados externos começam internamente.
-        </p>
-
-        <p class="about-text">
-          Ainda estou construindo — e exatamente por isso,
-          estou à frente de quem nunca começou.
-        </p>
-
-        <a href="#contato" class="about-button">Contato</a>
+  <main class="rpg">
+    <header class="rpg-header">
+      <div>
+        <p class="rpg-kicker">RPG de texto interativo</p>
+        <h1 class="rpg-title">Jornada das Brumas</h1>
+        <p class="rpg-subtitle">Escolha seu caminho, administre recursos e sobreviva aos desafios do norte.</p>
       </div>
+      <div class="rpg-start">
+        <label class="rpg-label" for="player-name">Nome do herói</label>
+        <div class="rpg-start-row">
+          <input class="rpg-input" id="player-name" type="text" placeholder="Ex: Luna, Kael, Íris">
+          <button class="rpg-primary" id="start-game">Iniciar jornada</button>
+        </div>
+      </div>
+    </header>
 
-      <figure class="about-image">
-        <img src="assets/perfi.png" alt="imagem de perfil">
-      </figure>
+    <section class="rpg-grid">
+      <section class="rpg-card rpg-story" aria-live="polite">
+        <header class="rpg-card-header">
+          <h2 id="scene-title">Boas-vindas</h2>
+          <span id="chapter-indicator" class="rpg-chip">Capítulo 1</span>
+        </header>
+        <p id="story-text" class="rpg-text">
+          Digite o nome do seu herói e clique em “Iniciar jornada” para começar.
+        </p>
+        <div class="rpg-actions" id="action-buttons">
+          <button class="action-button" disabled>As ações aparecerão aqui</button>
+        </div>
+      </section>
 
+      <aside class="rpg-sidebar">
+        <section class="rpg-card">
+          <h3>Estatísticas</h3>
+          <div class="rpg-stats">
+            <div class="stat-item">
+              <span>Vida</span>
+              <strong id="stat-hp">--</strong>
+            </div>
+            <div class="stat-item">
+              <span>Mana</span>
+              <strong id="stat-mana">--</strong>
+            </div>
+            <div class="stat-item">
+              <span>Ouro</span>
+              <strong id="stat-gold">--</strong>
+            </div>
+            <div class="stat-item">
+              <span>Nível</span>
+              <strong id="stat-level">--</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="rpg-card">
+          <h3>Inventário</h3>
+          <ul id="inventory-list" class="rpg-list"></ul>
+        </section>
+
+        <section class="rpg-card">
+          <h3>Registro de eventos</h3>
+          <ul id="event-log" class="rpg-log"></ul>
+        </section>
+      </aside>
     </section>
-  </section>
+  </main>
 </body>
 <script src="theme.js"></script>
-
+<script src="game.js"></script>
 </html>
